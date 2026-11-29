@@ -54,13 +54,7 @@
             android:layout_marginEnd="15dp"
             android:background="#F3F3F3">
 
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:text="상품"
-                android:textColor="#BBBBBB"
-                android:textSize="13sp" />
+            <include layout="@layout/view_order_photo" />
         </FrameLayout>
 
         <LinearLayout

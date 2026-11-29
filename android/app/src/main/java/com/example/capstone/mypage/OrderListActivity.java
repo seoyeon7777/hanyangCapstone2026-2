@@ -209,6 +209,7 @@ public class OrderListActivity extends AppCompatActivity {
         tvBrand.setText(order.brand);
         tvBrand.setVisibility(TextUtils.isEmpty(order.brand) ? View.GONE : View.VISIBLE);
         ((TextView) view.findViewById(R.id.tvProductName)).setText(order.productName);
+        OrderPhoto.bind(this, view, order);
         // 장바구니 주문은 option에 "총 n개"까지 들어 있어 수량을 또 붙이지 않는다
         ((TextView) view.findViewById(R.id.tvOption)).setText(order.option.contains("총 ")
                 ? order.option

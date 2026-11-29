@@ -38,6 +38,8 @@ public class Product {
     private boolean newArrival;
     // 옵션에서 고를 색. null이면 앱 공통 색 목록, 빈 목록이면 색상 선택이 없는 상품
     private List<String> optionColors;
+    private List<String[]> sizeTable = new ArrayList<>();
+    private String bannerSlot = "";
     private float popularity = -1f;
 
     public Product(int id, String brand, String name, int price) {
@@ -139,6 +141,24 @@ public class Product {
         return optionColors == null ? null : new ArrayList<>(optionColors);
     }
 
+    /** 상품 상세에 보여 줄 옷 치수표. 첫 줄은 제목 줄("부위", "S", ...). 없으면 빈 목록. 사이즈 추천에는 쓰지 않는다 */
+    public List<String[]> getSizeTable() {
+        return new ArrayList<>(sizeTable);
+    }
+
+    public void setSizeTable(List<String[]> rows) {
+        sizeTable = rows == null ? new ArrayList<>() : new ArrayList<>(rows);
+    }
+
+    /** 상품 파일에서 홈 배너 사진으로 정한 칸 이름 (outer·new·knit). 없으면 빈 문자열 */
+    public String getBannerSlot() {
+        return bannerSlot;
+    }
+
+    public void setBannerSlot(String slot) {
+        bannerSlot = slot == null ? "" : slot;
+    }
+
     public void setOptionColors(List<String> colors) {
         optionColors = colors == null ? null : new ArrayList<>(colors);
     }
@@ -161,6 +181,7 @@ public class Product {
         line.setDataSource(dataSource);
         line.setNewArrival(newArrival);
         line.setOptionColors(optionColors);
+        line.setSizeTable(sizeTable);
         line.setPopularity(popularity);
         line.liked = liked;
         line.cartLineId = lineId;
@@ -230,7 +251,7 @@ public class Product {
         this.dataSource = dataSource == null ? "" : dataSource;
     }
 
-    /** 서버가 신상(is_new)으로 알려 준 상품. 내장 상품의 신상 여부는 DummyData.isNew가 정한다 */
+    /** 서버가 신상(is_new)으로 알려 준 상품 */
     public boolean isNewArrival() {
         return newArrival;
     }

@@ -14,7 +14,6 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.capstone.R;
-import com.example.capstone.data.BodyInput;
 import com.example.capstone.data.BodyProfileStore;
 import com.example.capstone.login.LoginGate;
 import com.example.capstone.login.LoginSession;
@@ -183,11 +182,6 @@ public class BodyTypeResultActivity extends AppCompatActivity {
                 0f
         );
 
-        // 키 전달이 누락된 경우 저장된 키 사용
-        if (userHeightCm <= 0f) {
-            userHeightCm = BodyInput.height(this);
-        }
-
         // 체형별 결과 표시
         String typeName;
         String summary;
@@ -272,7 +266,7 @@ public class BodyTypeResultActivity extends AppCompatActivity {
         // 자세한 신체 분석 → 정면·옆면 사진 고르기. 로그인해야 할 수 있다 (비회원이면 로그인 안내 → 로그인 뒤 이어서 시작)
         btnYes.setOnClickListener(v -> LoginGate.require(this,
                 "사진으로 치수를 측정하려면 로그인해야 해요.\n로그인하면 방금 한 설문 결과도 내 체형으로 저장돼요.",
-                () -> BodyInputDialog.show(this, userHeightCm, height -> {
+                () -> BodyInputDialog.show(this, height -> {
 
                     // 설문 뒤 이 창에서 받은 키 (설문에는 키를 안 쓴다)
                     userHeightCm = height;

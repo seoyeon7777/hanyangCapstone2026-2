@@ -140,6 +140,13 @@ public class ProductDetailActivity extends AppCompatActivity {
         } else {
 
             currentProduct = DummyData.getProductById(productId);
+
+            // 서버 상품이 아닌데 목록에도 없으면 지금은 팔지 않는 상품이다 (지운 기본 상품이 예전 장바구니에 남은 경우)
+            if (currentProduct == null) {
+                Toast.makeText(this, "상품 정보를 찾을 수 없어요.", Toast.LENGTH_SHORT).show();
+                finish();
+                return;
+            }
         }
 
         if (currentProduct != null) {
@@ -190,6 +197,8 @@ public class ProductDetailActivity extends AppCompatActivity {
             textDetailDescription.setVisibility(View.VISIBLE);
         }
 
+        showSizeTable();
+
         // ETRI 데이터로 만든 상품에만 맨 아래에 출처를 보여 준다
         TextView textDetailCredit = findViewById(R.id.textDetailCredit);
         if (currentProduct != null && DataCredit.SOURCE_ETRI.equals(currentProduct.getDataSource())) {
@@ -197,7 +206,7 @@ public class ProductDetailActivity extends AppCompatActivity {
             textDetailCredit.setVisibility(View.VISIBLE);
         }
 
-        ProductImages.bind(
+        ProductImages.bindWhole(
                 findViewById(R.id.frameDetailImage),
                 findViewById(R.id.textDetailImageLabel),
                 findViewById(R.id.imgDetailProduct),
@@ -326,6 +335,35 @@ public class ProductDetailActivity extends AppCompatActivity {
         updateReviewCount();
         updateSizeRecommendText();
         updateBuyButtons();
+    }
+
+    /** 옷 치수표가 있는 상품만 "상품 정보" 아래에 표를 보여 준다 */
+    private void showSizeTable() {
+        java.util.List<String[]> rows = currentProduct == null ? null : currentProduct.getSizeTable();
+        if (rows == null || rows.isEmpty()) {
+            return;
+        }
+        android.widget.TableLayout table = findViewById(R.id.tableDetailSize);
+        table.removeAllViews();
+        int pad = Math.round(7 * getResources().getDisplayMetrics().density);
+        for (int r = 0; r < rows.size(); r++) {
+            android.widget.TableRow row = new android.widget.TableRow(this);
+            row.setBackgroundColor(r == 0 ? 0xFFF0F0F0 : (r % 2 == 0 ? 0xFFFAFAFA : 0xFFFFFFFF));
+            for (String value : rows.get(r)) {
+                TextView cell = new TextView(this);
+                cell.setText(value);
+                cell.setGravity(android.view.Gravity.CENTER);
+                cell.setPadding(0, pad, 0, pad);
+                cell.setTextSize(12);
+                cell.setTextColor(0xFF333333);
+                if (r == 0) {
+                    cell.setTypeface(null, android.graphics.Typeface.BOLD);
+                }
+                row.addView(cell);
+            }
+            table.addView(row);
+        }
+        findViewById(R.id.layoutDetailSizeTable).setVisibility(View.VISIBLE);
     }
 
     private void refreshServerLike() {

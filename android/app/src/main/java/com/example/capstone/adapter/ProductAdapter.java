@@ -82,6 +82,12 @@ public class ProductAdapter
     }
 
     @Override
+    public void onViewRecycled(@NonNull ProductViewHolder holder) {
+        super.onViewRecycled(holder);
+        ProductImages.cancel(holder.imgProduct);
+    }
+
+    @Override
     public void onBindViewHolder(
             @NonNull ProductViewHolder holder,
             int position

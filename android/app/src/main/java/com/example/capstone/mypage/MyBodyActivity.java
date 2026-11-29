@@ -201,7 +201,8 @@ public class MyBodyActivity extends AppCompatActivity {
                 .setBackgroundResource(active ? R.drawable.bg_card : R.drawable.bg_info_box);
         boolean surveyOnly = profile.isSurveyOnly();
         ((TextView) card.findViewById(R.id.tvProfileSummary)).setText(
-                (profile.heightCm > 0f ? "키 " + BodyValueTable.cm(profile.heightCm) + " · " : "")
+                // 설문만 한 카드에는 키를 보여 주지 않는다 (예전 앱이 지난번 입력값을 복사해 넣은 카드가 있다)
+                (!surveyOnly && profile.heightCm > 0f ? "키 " + BodyValueTable.cm(profile.heightCm) + " · " : "")
                         + (profile.weightKg > 0f ? "몸무게 " + BodyValueTable.cm(profile.weightKg).replace("cm", "kg") + " · " : "")
                         + "체형 " + profile.bodyType
                         + (surveyOnly ? " (설문)" : "")
@@ -284,15 +285,15 @@ public class MyBodyActivity extends AppCompatActivity {
     }
 
     private void continuePhoto(BodyProfileStore.Profile profile) {
-        // 설문만 한 카드는 키·몸무게·나이를 아직 안 받았을 수 있다 → 치수를 재기 직전에 받는다
-        com.example.capstone.ui.BodyInputDialog.show(this, profile.heightCm,
+        // 키·몸무게·나이는 치수를 재기 직전에 받는다
+        com.example.capstone.ui.BodyInputDialog.show(this,
                 height -> startActivity(PhotoMeasurementActivity.continueIntent(this, profile.id, height)));
     }
 
     private void remeasurePhoto(BodyProfileStore.Profile profile) {
         MyPageUi.confirm(this, "사진 다시 분석",
                 "'" + profile.name + "'의 치수를 새로 잴까요? 새 사진으로 분석하면 이 체형의 치수가 바뀌어요.",
-                () -> com.example.capstone.ui.BodyInputDialog.show(this, profile.heightCm,
+                () -> com.example.capstone.ui.BodyInputDialog.show(this,
                         height -> startActivity(PhotoMeasurementActivity.remeasureIntent(this, profile.id, height))));
     }
 

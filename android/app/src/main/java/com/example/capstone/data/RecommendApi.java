@@ -425,6 +425,8 @@ public final class RecommendApi {
             }
             product.setOptionColors(optionColors);
         }
+        product.setSizeTable(sizeTableRows(item.optJSONObject("size_table")));
+        product.setBannerSlot(item.optString("banner", ""));
         // 추천 이유는 토글(ON/OFF)마다 달라서 받을 때마다 새로 넣는다
         product.setServerInfo(serverId, item.optString("reason", ""));
 
@@ -433,6 +435,39 @@ public final class RecommendApi {
         }
 
         return product;
+    }
+
+    /** {"sizes": ["S",..], "rows": [{"name", "values"}]} → 표의 줄 목록(첫 줄은 제목). 모양이 틀리면 표를 보여 주지 않는다 */
+    static List<String[]> sizeTableRows(JSONObject table) {
+        List<String[]> result = new ArrayList<>();
+        if (table == null) {
+            return result;
+        }
+        JSONArray sizes = table.optJSONArray("sizes");
+        JSONArray rows = table.optJSONArray("rows");
+        if (sizes == null || rows == null || sizes.length() == 0 || rows.length() == 0) {
+            return result;
+        }
+        String[] header = new String[sizes.length() + 1];
+        header[0] = "부위";
+        for (int i = 0; i < sizes.length(); i++) {
+            header[i + 1] = sizes.optString(i);
+        }
+        result.add(header);
+        for (int r = 0; r < rows.length(); r++) {
+            JSONObject row = rows.optJSONObject(r);
+            JSONArray values = row == null ? null : row.optJSONArray("values");
+            if (values == null || values.length() != sizes.length()) {
+                return new ArrayList<>();
+            }
+            String[] line = new String[header.length];
+            line[0] = row.optString("name");
+            for (int i = 0; i < values.length(); i++) {
+                line[i + 1] = values.optString(i);
+            }
+            result.add(line);
+        }
+        return result;
     }
 
     private static synchronized Product newServerProduct(String serverId, String brand, String name, int price) {

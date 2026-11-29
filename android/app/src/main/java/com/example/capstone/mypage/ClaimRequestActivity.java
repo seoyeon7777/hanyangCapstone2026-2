@@ -62,6 +62,7 @@ public class ClaimRequestActivity extends AppCompatActivity {
         brand.setText(order.brand);
         brand.setVisibility(TextUtils.isEmpty(order.brand) ? View.GONE : View.VISIBLE);
         ((TextView) findViewById(R.id.tvClaimName)).setText(order.productName);
+        OrderPhoto.bind(this, findViewById(android.R.id.content), order);
         ((TextView) findViewById(R.id.tvClaimOption)).setText(order.option.contains("총 ")
                 ? order.option
                 : (order.option.isEmpty() ? "" : order.option + " / ") + order.quantity + "개");

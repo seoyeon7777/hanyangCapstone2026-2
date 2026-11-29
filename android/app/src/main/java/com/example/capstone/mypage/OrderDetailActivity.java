@@ -131,6 +131,7 @@ public class OrderDetailActivity extends AppCompatActivity {
         ((TextView) view.findViewById(R.id.tvDetailPrice)).setText(MyPageStore.formatPrice(item.getTotalPrice()));
 
         view.findViewById(R.id.layoutDetailProduct).setOnClickListener(v -> openProduct(this, item));
+        OrderPhoto.bind(this, view, item);
         return view;
     }
 

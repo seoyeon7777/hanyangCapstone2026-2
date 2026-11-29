@@ -10,7 +10,7 @@ import com.example.capstone.login.LoginSession;
 import org.junit.Before;
 import org.junit.Test;
 
-/** 내장 상품의 찜: 앱을 다시 켜도 남고, 계정마다 따로다 */
+/** 서버 번호가 없는 상품의 찜: 앱을 다시 켜도 남고, 계정마다 따로다 */
 public class LocalLikesTest {
 
     private Context context;
@@ -19,7 +19,11 @@ public class LocalLikesTest {
     @Before
     public void setUp() {
         context = new CartStoreTest.FakeContext();
-        product = DummyData.getProductById(1);
+        product = DummyData.getProductById(8101);
+        if (product == null) {
+            product = new Product(8101, "브랜드", "목록 상품", 10000);
+            DummyData.addServerProduct(product);             // 상품 목록에 넣는다
+        }
         product.setLiked(false);
     }
 

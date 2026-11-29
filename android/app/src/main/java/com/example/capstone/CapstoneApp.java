@@ -30,6 +30,7 @@ public class CapstoneApp extends Application {
         LoginSession.normalizeSavedPhone(this);
         LoginSession.migrateToUserId(this);     // 기록 이름이 이메일·번호에서 아이디로 바뀐 뒤에도 예전 기록이 보이게 옮긴다
         LoginSession.reloadAccountData(this);
+        com.example.capstone.data.BodyInput.purgeStored(this);
 
         registerActivityLifecycleCallbacks(new ActivityLifecycleCallbacks() {
             @Override

@@ -104,6 +104,7 @@ public class MyReviewActivity extends AppCompatActivity {
                     OrderDetailActivity.openProduct(this, order));
             view.findViewById(R.id.btnWrite).setOnClickListener(v ->
                     startActivity(ReviewWriteActivity.newWriteIntent(this, order.orderNo)));
+            OrderPhoto.bind(this, view, order);
             containerWritable.addView(view);
         }
     }

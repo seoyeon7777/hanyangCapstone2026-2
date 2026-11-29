@@ -4,61 +4,69 @@ import android.content.Context;
 import android.content.SharedPreferences;
 
 /**
- * 체형 분석 첫 화면에서 입력한 키·몸무게·나이를 계정별로 보관한다 (AccountPrefs, 키@계정).
- * 나이는 회원가입의 생년월일이 연결되기 전까지 직접 입력으로 받는다.
+ * 사진 분석에 쓰는 키·몸무게·나이. 따로 저장하지 않는다: 분석하는 동안만 메모리에 들고 있다가
+ * 체형을 저장하면 지운다 (앱을 끄면 사라진다). 키와 몸무게는 저장한 체형 카드에만 남는다.
  */
 public final class BodyInput {
+
+    private static String owner;
+    private static float heightCm = -1f;
+    private static float weightKg = -1f;
+    private static float ageYears = -1f;
 
     private BodyInput() {
     }
 
-    private static SharedPreferences prefs(Context context) {
-        return AccountPrefs.survey(context);
+    public static synchronized void save(Context context, float height, float weight, float age) {
+        owner = BodyProfileStore.accountKey(context);
+        heightCm = height > 0f ? height : -1f;
+        weightKg = weight > 0f ? weight : -1f;
+        ageYears = age > 0f ? age : -1f;
     }
 
-    private static String key(Context context, String base) {
-        return AccountPrefs.key(context, base);
+    /** 메모리의 값을 지운다 */
+    public static synchronized void clear(Context context) {
+        owner = null;
+        heightCm = -1f;
+        weightKg = -1f;
+        ageYears = -1f;
     }
 
-    public static void save(Context context, float heightCm, float weightKg, float age) {
-        SharedPreferences.Editor e = prefs(context).edit();
-        if (heightCm > 0f) {
-            e.putFloat(key(context, AccountPrefs.INPUT_HEIGHT), heightCm);
-        }
-        if (weightKg > 0f) {
-            e.putFloat(key(context, AccountPrefs.INPUT_WEIGHT), weightKg);
-        }
-        if (age > 0f) {
-            e.putFloat(key(context, AccountPrefs.INPUT_AGE), age);
-        }
-        e.apply();
+    /** 없으면 -1 (다른 계정이 넣은 값도 없는 것으로 본다) */
+    public static synchronized float height(Context context) {
+        return mine(context) ? heightCm : -1f;
     }
 
-    /** 탈퇴: 입력해 둔 키·몸무게·나이를 지운다 */
-    public static void clear(Context context) {
-        prefs(context).edit()
-                .remove(key(context, AccountPrefs.INPUT_HEIGHT))
-                .remove(key(context, AccountPrefs.INPUT_WEIGHT))
-                .remove(key(context, AccountPrefs.INPUT_AGE))
-                .apply();
+    public static synchronized float weight(Context context) {
+        return mine(context) ? weightKg : -1f;
     }
 
-    /** 없으면 -1 */
-    public static float height(Context context) {
-        return prefs(context).getFloat(key(context, AccountPrefs.INPUT_HEIGHT), -1f);
+    public static synchronized float age(Context context) {
+        return mine(context) ? ageYears : -1f;
     }
 
-    public static float weight(Context context) {
-        return prefs(context).getFloat(key(context, AccountPrefs.INPUT_WEIGHT), -1f);
+    private static boolean mine(Context context) {
+        return owner != null && owner.equals(BodyProfileStore.accountKey(context));
     }
 
-    public static float age(Context context) {
-        return prefs(context).getFloat(key(context, AccountPrefs.INPUT_AGE), -1f);
-    }
-
-    /** 저장된 키·몸무게·나이로 둘레를 어림한다. 하나라도 없거나 범위 밖이면 null. */
-    public static BodyPrior.Result prior(Context context, float heightCm) {
-        float h = heightCm > 0f ? heightCm : height(context);
+    /** 지금 분석에 넣은 키·몸무게·나이로 둘레를 어림한다. 하나라도 없거나 범위 밖이면 null. */
+    public static BodyPrior.Result prior(Context context, float cardHeightCm) {
+        float h = cardHeightCm > 0f ? cardHeightCm : height(context);
         return BodyPrior.estimate(h, weight(context), age(context));
+    }
+
+    /** 예전 앱이 파일에 저장해 둔 키·몸무게·나이를 지운다 (앱을 켤 때마다 불러도 결과가 같다) */
+    public static void purgeStored(Context context) {
+        SharedPreferences prefs = AccountPrefs.survey(context);
+        SharedPreferences.Editor editor = prefs.edit();
+        for (String key : prefs.getAll().keySet()) {
+            for (String base : new String[]{AccountPrefs.INPUT_HEIGHT, AccountPrefs.INPUT_WEIGHT,
+                    AccountPrefs.INPUT_AGE, AccountPrefs.SURVEY_HEIGHT}) {
+                if (key.equals(base) || key.startsWith(base + "@")) {
+                    editor.remove(key);
+                }
+            }
+        }
+        editor.apply();
     }
 }

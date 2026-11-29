@@ -494,7 +494,7 @@ public class BodyFeedbackActivity extends AppCompatActivity {
     // 사진 정밀 분석 화면으로 이동 (치수를 재기 직전에 키·몸무게·나이를 받는다)
     private void openCameraFitting() {
 
-        BodyInputDialog.show(this, BodyTypeActivity.lastSurveyHeight(this), height -> {
+        BodyInputDialog.show(this, height -> {
 
             Intent intent =
                     new Intent(this, PhotoMeasurementActivity.class);

@@ -159,6 +159,40 @@
                     android:textSize="14sp"
                     android:visibility="gone" />
 
+                <!-- 옷 치수표 (치수가 있는 상품만) -->
+                <LinearLayout
+                    android:id="@+id/layoutDetailSizeTable"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="사이즈 치수 (cm)"
+                        android:textColor="#111111"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <TableLayout
+                        android:id="@+id/tableDetailSize"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:stretchColumns="*" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="시연용 가상 치수예요. 사이즈 추천에는 반영되지 않아요."
+                        android:textColor="#777777"
+                        android:textSize="11sp" />
+
+                </LinearLayout>
+
                 <!-- 옵션 선택 -->
                 <!-- 누르면 사이즈 / 색상 선택 창이 열린다 -->
                 <LinearLayout

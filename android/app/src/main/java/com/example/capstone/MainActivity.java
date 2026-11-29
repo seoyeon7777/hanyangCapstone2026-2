@@ -11,6 +11,7 @@ import android.view.ViewGroup;
 import android.widget.CompoundButton;
 import android.widget.TextView;
 import android.widget.Toast;
+import android.widget.ViewFlipper;
 
 import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
@@ -20,6 +21,7 @@ import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.capstone.ui.GridColumns;
+import com.example.capstone.ui.HomeBanner;
 import com.example.capstone.adapter.ProductAdapter;
 import com.example.capstone.data.BodyProfileStore;
 import com.example.capstone.data.DummyData;
@@ -64,7 +66,7 @@ public class MainActivity extends AppCompatActivity {
     private RecyclerView recyclerProducts;
     private NestedScrollView homeScrollView;
 
-    private View homeBanner;
+    private ViewFlipper homeBanner;
     private View homeRecommendationHeader;
     private View categoryResultHeader;
 
@@ -133,6 +135,12 @@ public class MainActivity extends AppCompatActivity {
         recyclerProducts = findViewById(R.id.recyclerProducts);
         homeScrollView = findViewById(R.id.homeScrollView);
         homeBanner = findViewById(R.id.homeBanner);
+        HomeBanner.setup(this, homeBanner, () -> {
+            selectedMenu = "신상";
+            resetFilters();
+            updateScreen();
+            homeScrollView.smoothScrollTo(0, 0);
+        });
         homeRecommendationHeader = findViewById(
                 R.id.homeRecommendationHeader
         );
@@ -270,6 +278,9 @@ public class MainActivity extends AppCompatActivity {
 
     private void loadCatalog() {
         RecommendApi.loadCatalog(this, () -> {
+            if (!isFinishing()) {
+                HomeBanner.showPhotos(homeBanner);
+            }
             if (isFinishing() || "홈".equals(selectedMenu)) {
                 return;
             }
@@ -695,18 +706,11 @@ public class MainActivity extends AppCompatActivity {
 
                         if (homeProducts.isEmpty()) {
 
-                            homeProducts.addAll(DummyData.getProducts());
-                            productAdapter.notifyDataSetChanged();
-
-                            // 서버 없이 보여 주는 기본 상품은 맞춤 추천이 아니므로 체형 맞춤 토글도 끈다
-                            // 토스트는 두 줄 안에 들어가게 짧게 쓴다 (길면 끝이 잘린다)
-                            if (bodyMode) {
-                                setModeSilently(false);
-                                updateHomeTitle("");
-                                message = "연결에 실패해서 체형 맞춤을 껐어요. 잠시 후 다시 시도해 주세요.";
-                            } else {
-                                message = RecommendApi.MSG_CONNECT_FAIL;
-                            }
+                            // 서버 상품을 못 받으면 연결 실패 안내와 다시 시도 버튼을 보여 준다
+                            message = RecommendApi.MSG_CONNECT_FAIL;
+                            textHomeEmpty.setText(message);
+                            textHomeEmpty.setVisibility(View.VISIBLE);
+                            btnRetryCatalog.setVisibility(View.VISIBLE);
                         }
 
                         Toast.makeText(

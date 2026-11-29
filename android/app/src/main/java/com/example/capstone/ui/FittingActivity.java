@@ -11,7 +11,6 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.capstone.R;
-import com.example.capstone.data.BodyInput;
 import com.example.capstone.data.BodyMeasurementContract;
 import com.example.capstone.login.LoginGate;
 import com.example.capstone.login.LoginSession;
@@ -60,9 +59,9 @@ public class FittingActivity extends AppCompatActivity {
     }
 
     private void startFitting() {
-        // 설문(골격 체형 진단)에는 키·몸무게·나이를 쓰지 않는다. 그 값은 사진으로 치수를 잴 때 받는다
-        // (BodyInputDialog). 지난번에 넣은 키가 있으면 설문 카드에 같이 저장하도록 넘긴다.
-        float heightCm = Math.max(0f, BodyInput.height(this));
+        // 설문(골격 체형 진단)에는 키·몸무게·나이를 쓰지 않는다. 그 값은 사진으로 치수를 잴 때만 받는다
+        // (BodyInputDialog). 설문 카드에는 키를 저장하지 않는다.
+        float heightCm = 0f;
 
         // 비회원이면 설문 전에 "결과는 앱을 실행하는 동안에만 저장돼요" 안내를 먼저 보여 준다
         if (!LoginSession.isLoggedIn(this)

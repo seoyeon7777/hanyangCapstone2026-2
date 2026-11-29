@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 배너 사진 위에서 흰 글자가 읽히게 왼쪽을 어둡게 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <gradient
+        android:angle="0"
+        android:startColor="#CC000000"
+        android:centerColor="#66000000"
+        android:endColor="#0D000000" />
+</shape>

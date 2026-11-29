@@ -70,7 +70,9 @@ public class CartStoreTest {
 
     @Test
     public void appProductIsRestoredFromCatalogAfterRestart() {
-        Product real = DummyData.getProductById(1);
+        Product real = new Product(8001, "브랜드", "목록 상품", 10000);
+        real.setFilterInfo("상의", new String[]{"화이트", "블랙"}, new String[]{}, new String[]{"봄"});
+        DummyData.addServerProduct(real);                    // 상품 목록에 넣는다
         CartStore.add(context, real, "M", "BLACK", 1);
 
         CartStore.forgetLoadedForTest();

@@ -530,6 +530,7 @@ public class MeasurementResultActivity extends AppCompatActivity {
                                 name, heightCm,
                                 com.example.capstone.data.BodyInput.weight(MeasurementResultActivity.this),
                                 0f, bodyType, parts, surveyAnswers);
+                        com.example.capstone.data.BodyInput.clear(MeasurementResultActivity.this);
                         MeasurementSession.continueProfileId = null;
                         MeasurementSession.remeasure = false;
                         startActivity(BodySaveCompleteActivity.newIntent(

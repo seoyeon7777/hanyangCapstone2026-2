@@ -157,21 +157,14 @@
             </LinearLayout>
 
             <!-- 홈에서만 표시되는 메인 배너 -->
-            <FrameLayout
+            <ViewFlipper
                 android:id="@+id/homeBanner"
                 android:layout_width="match_parent"
                 android:layout_height="230dp"
-                android:background="#EEEEEE">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center"
-                    android:text="메인 배너 이미지"
-                    android:textSize="13sp"
-                    android:textColor="#AAAAAA"/>
-
-            </FrameLayout>
+                android:autoStart="true"
+                android:flipInterval="4000"
+                android:inAnimation="@android:anim/fade_in"
+                android:outAnimation="@android:anim/fade_out" />
 
             <!-- 홈에서만 표시되는 추천 제목 -->
             <LinearLayout

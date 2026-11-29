@@ -390,36 +390,24 @@ public final class BodyProfileStore {
         UserBodyProfile profile = UserBodyProfile.getInstance();
         profile.clear();
         Profile active = getActive(context);
-        // 설문만 한 카드는 키가 없을 수 있다(키는 사진으로 치수를 잴 때 받는다) → 지난번에 넣은 키를 쓴다
-        float height = active != null && active.heightCm > 0f ? active.heightCm : BodyInput.height(context);
+        // 설문만 한 카드는 키와 치수가 없다 (키·몸무게·나이는 따로 저장하지 않는다)
+        float height = active != null && active.heightCm > 0f ? active.heightCm : -1f;
 
-        // 가슴·허리·엉덩이·허벅지는 키·몸무게·나이로 어림한 값(기준선)과 맞춘다:
-        // 측정값이 없거나 옷·팔 때문에 기준선과 크게 다르면 기준선 값을 쓰고 "추정"으로 표시한다.
-        // 체형 측정을 안 한 사람(대표 체형 없음)도 키·몸무게·나이를 입력했으면 이 값으로 사이즈 알림을 받는다.
-        BodyPrior.Result prior = BodyInput.prior(context, height);
+        // 둘레는 체형을 저장할 때 이미 기준선과 맞춘 값이 카드에 있으므로 그대로 쓴다 ("추정" 표시도 카드 것)
         float[] measured = new float[BodyPrior.PART_KEYS.length];
         String savedEst = active == null || active.parts == null ? "" : active.parts.optString(EST_PARTS, "");
         for (int i = 0; i < measured.length; i++) {
             measured[i] = active == null ? -1f : active.part(BodyPrior.PART_KEYS[i]);
         }
-        boolean[] est = new boolean[measured.length];
-        boolean fromModel = active != null && active.parts != null
-                && "1".equals(active.parts.optString(PHOTO_MODEL, ""));
-        // 사진 모델로 구한 가슴·허리·엉덩이·허벅지는 기준선과 달라도 믿는다.
-        // 옛 3개 출력 모델로 저장한 체형은 허벅지가 기준선 값("추정"으로 기록)이라 믿지 않고 그대로 기준선과 맞춘다.
-        boolean thighFromModel = fromModel && !savedEst.contains(BodyPrior.PART_KEYS[BodyPrior.THIGH]);
-        boolean[] trusted = {fromModel, fromModel, fromModel, thighFromModel};
-        float[] fixed = BodyPrior.reconcile(prior, measured, est, trusted);
-
         profile.updateFromMeasurement(
                 height,
                 active == null ? -1f : active.part("SHOULDER"),
-                fixed[BodyPrior.CHEST],
-                fixed[BodyPrior.WAIST],
-                fixed[BodyPrior.HIP],
-                fixed[BodyPrior.THIGH]);
-        for (int i = 0; i < est.length; i++) {
-            profile.setEstimated(i, est[i] || savedEst.contains(BodyPrior.PART_KEYS[i]));
+                measured[BodyPrior.CHEST],
+                measured[BodyPrior.WAIST],
+                measured[BodyPrior.HIP],
+                measured[BodyPrior.THIGH]);
+        for (int i = 0; i < measured.length; i++) {
+            profile.setEstimated(i, savedEst.contains(BodyPrior.PART_KEYS[i]));
         }
     }
 
