@@ -59,6 +59,24 @@ def _strip_part_shapes(line: str, hem_is_part: bool) -> str:
     return line
 
 
+# 같은 뜻인데 키워드와 모양이 달라 놓치는 표현 → 기존 태그의 키워드를 덧붙인다 (README_B "태그 규칙 확장 분석" ①~③)
+# 부위를 말하는 줄은 뺀다. (허리까지 오는 기장 → 크롭은 일반 길이 옷에도 쓰는 말이라 넣지 않는다)
+_PART_WORDS = re.compile(r"소매|숄더|어깨|허벅지|골반 라인|밑단|바지통|통이|네크|넥|칼라|카라|라펠|후드|포켓|주머니|암홀")
+_SYNONYMS = (   # (원문 패턴, 덧붙일 키워드, 제외 패턴, 적용하는 clothing_type. None이면 전체)
+    (re.compile(r"(여유로운|여유\s?있는|넉넉한)\s*(핏|실루엣|품)|품이\s*(여유|넉넉)|여유로운 폭의 헐렁한 실루엣|박스\s?(핏|형 실루엣)"),
+     "오버핏", _PART_WORDS, None),
+    (re.compile(r"피티드\s*(핏|실루엣|라인)"), "슬림", _PART_WORDS, None),
+    (re.compile(r"(종아리|발목|무릎\s*아래)[^,]{0,14}(길이|기장)|(?<![가-힣])롱\s*(길이|기장)"),
+     "맥시", re.compile(r"소매|트임|보이는 9부|밑위|부츠"), ("outer", "skirt", "dress")),
+)
+
+
+def synonym_keywords(line: str, clothing_type: str) -> list:
+    """형태(F) 줄의 원문에서 같은 뜻의 표현을 찾아, 덧붙일 키워드를 돌려준다"""
+    return [word for pattern, word, excluded, types in _SYNONYMS
+            if (types is None or clothing_type in types) and pattern.search(line) and not excluded.search(line)]
+
+
 def prepare_line(line: str, clothing_type: str) -> str:
     """띄어 쓴 키워드를 붙이고, 부위를 꾸미는 모양 낱말을 지운다."""
     for pattern, new in _JOIN:
@@ -70,5 +88,10 @@ def prepare_line(line: str, clothing_type: str) -> str:
 
 def etri_tags(name: str, attrs: dict, clothing_type: str, rules) -> list:
     """{'F': [...], 'M': [...], 'E': [...]} 속성 → 태그 목록 (색상 C는 쓰지 않는다)"""
-    text = "\n".join(prepare_line(line, clothing_type) for ftype in ("F", "M", "E") for line in attrs.get(ftype, []))
+    lines = []
+    for ftype in ("F", "M", "E"):
+        for line in attrs.get(ftype, []):
+            extra = synonym_keywords(line, clothing_type) if ftype == "F" else []
+            lines.append(" ".join([prepare_line(line, clothing_type)] + extra))
+    text = "\n".join(lines)
     return tag_item_full(prepare_line(name, clothing_type), text, rules)["tags"]

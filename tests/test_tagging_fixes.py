@@ -68,3 +68,13 @@ def test_labeled_composition_without_percent(rules):
 def test_care_instruction_is_not_material(rules):
     r = tags(rules, "프릴 미니 원피스", "겉감: 폴리에스터 100% 니트 소재 특성상 미지근한 물에 울샴프로 손빨래 하여 주십시오.")
     assert "mat:knit" not in r["tags"]
+
+
+@pytest.mark.parametrize("name", ["시험색 견본 민소매", "시험색 견본 반소매", "시험색 견본 긴소매", "시험색 견본 7부소매", "시험색 견본 민 소매"])
+def test_sleeve_length_word_before_loose_fit_keeps_overfit(rules, name):
+    assert "fit:over" in tags(rules, name, "루즈핏")["tags"]
+
+
+@pytest.mark.parametrize("desc", ["소매 루즈핏", "소매는 여유로워요", "반소매가 여유 있어요", "긴소매는 루즈해요"])
+def test_loose_sleeve_only_is_still_not_overfit(rules, desc):
+    assert "fit:over" not in tags(rules, "티셔츠", desc)["tags"]

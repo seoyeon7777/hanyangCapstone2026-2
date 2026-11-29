@@ -45,5 +45,34 @@ def test_garment_shapes_are_kept(line, clothing_type, expected):
     assert shape_tags(line, clothing_type) == expected
 
 
+@pytest.mark.parametrize("line, clothing_type, expected", [
+    ("여유로운 핏", "top", {"fit:over"}),                      # 규칙 ①
+    ("품이 넉넉함", "top", {"fit:over"}),
+    ("박스형 실루엣", "outer", {"fit:over"}),
+    ("피티드 실루엣", "dress", {"fit:slim"}),                  # 규칙 ②
+    ("발목까지 오는 긴 기장", "skirt", {"len:long"}),          # 규칙 ③
+    ("무릎 아래 길이", "dress", {"len:long"}),
+    ("롱 기장", "outer", {"len:long"}),
+])
+def test_synonyms_read_as_existing_tags(line, clothing_type, expected):
+    got = {t for t in etri_tags("", {"F": [line]}, clothing_type, RULES) if t.startswith(("fit:", "len:"))}
+    assert got == expected
+
+
+@pytest.mark.parametrize("line, clothing_type", [
+    ("여유로운 어깨 라인", "top"), ("넉넉한 소매 품", "top"), ("여유 있는 후드", "top"),   # 부위를 말함
+    ("발목까지 오는 긴 기장", "pants"),                       # ③은 아우터·스커트·원피스만
+    ("발목 트임 기장", "skirt"), ("발목이 보이는 9부 길이", "skirt"), ("손목을 덮는 소매 길이", "outer"),
+    ("허리까지 오는 기장", "top"),                            # ④는 넣지 않았다
+])
+def test_synonyms_skip_part_lines_and_other_kinds(line, clothing_type):
+    got = {t for t in etri_tags("", {"F": [line]}, clothing_type, RULES) if t.startswith(("fit:", "len:"))}
+    assert got == set()
+
+
+def test_synonyms_only_from_shape_lines():
+    assert "fit:over" not in etri_tags("", {"E": ["박스형 실루엣"]}, "top", RULES)
+
+
 def test_other_tags_on_part_lines_remain():
     assert "det:ruffle" in etri_tags("", {"F": ["어깨에서 허리까지 풍성한 러플 장식"]}, "top", RULES)
