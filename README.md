@@ -1,40 +1,82 @@
-# hanyangCapstone2026-2
+# Style for You — 골격 맞춤 의류 추천 (한양대 캡스톤 2026-2)
 
-골격(스트레이트/웨이브/내추럴) 진단 기반 의류 추천 알고리즘
+설문으로 골격 유형(스트레이트 / 웨이브 / 내추럴)을 진단하고, 그 체형에 맞는 옷을 골라 보여 주는 안드로이드 쇼핑 앱과 추천 서버입니다.
 
-## 개요
-- 사진 선택형 설문과 아바타 신체 비율로 골격 유형 분류
-- 분류 결과로 맞춤 홈 피드 추천
+## 주요 기능
+
+- **골격 진단**: 설문 15문항(7문항부터 결과 확인 가능)
+- **맞춤 추천 홈**: 체형 적합도·취향·계절과 인기로 순서를 정하고, 추천 이유를 함께 보여 줍니다. 토글을 끄면 인기·취향 순서로 바뀝니다.
+- **사진 치수 측정**: 정면·옆면 사진과 키·몸무게·나이로 가슴·허리·엉덩이·허벅지 둘레를 어림해 사이즈를 추천합니다. 사진은 기기 안에서만 처리하고 분석이 끝나면 앱에서 지웁니다.
+- **쇼핑 흐름**: 검색, 카테고리, 찜, 장바구니, 주문, 취소·반품, 쿠폰, 리뷰 (결제와 배송은 시연용으로 실제 처리하지 않습니다)
 
 ## 구성
-| 파트 | 내용 | 파일 |
-|---|---|---|
-| A (1) | 체형 분류 엔진 | `body_profile.py` (`classify`), `try_classify.py`, `evaluate.py` |
-| B (2) | 옷 매칭: 태그·체형 적합도·추천 이유·코디 보정 | `matching.py`, `server.py`, `data/` |
-| C (3) | 추천·홈 피드: 최종 점수·순위·홈 화면·무한 스크롤·학습 | `recommend/` |
 
-흐름: 설문·치수 → **A** 골격 비율 → **B** 옷마다 적합도 → **C** 홈 피드 순서·코디·이유
+흐름: 설문 → **A** 골격 비율 → **B** 옷마다 체형 적합도 → **C** 홈 순서·코디·추천 이유 → 앱
+
+| 부분 | 내용 | 위치 |
+|---|---|---|
+| A | 체형 분류 | `body_profile.py` |
+| B | 태그 붙이기, 체형 적합도, 추천 이유, 코디 보정 | `matching.py`, `tagging.py`, `server.py`, `data/` |
+| C | 최종 점수, 순위, 홈 피드, 취향 학습 | `recommend/` |
+| 통합 서버 | B와 C의 API를 한 서버에서 실행 | `app.py` |
+| 앱 | 안드로이드(Java) | `android/` |
+| DB | PostgreSQL(Supabase) 표 정의 | `db/` |
+| 사진 모델 | 치수 어림 모델 학습 코드 | `training/` |
 
 ## 실행
-- Python 3.12, `pip install -r requirements.txt`
-- 통합 서버: `python app.py` → http://127.0.0.1:5000/feed-demo (연습 화면)
-- 안드로이드 앱 연결: 에뮬레이터 `http://10.0.2.2:5000`, 실제 폰 `http://<PC IP>:5000` — `recommend/안드로이드_연결가이드.md`
-- 설문으로 바로 추천: `POST /api/feed` `{"user_id": "u1", "answers": {"version": 2, "q1": 1, ..., "q7"~"q15": 3}}` (설문 15문항, 7번부터는 답한 데까지만)
-- B만 따로: `python server.py` / A만 따로: `python try_classify.py`
 
-## 파트 3: 추천·홈 피드 (`recommend/`)
-체형 분류 결과(스트레이트·웨이브·내추럴 비율)를 받아 홈 화면에 보여 줄 상품 순서, 코디, 추천 이유를 만들어요.
+### 1. 서버
 
-| 기능 | 설명 |
-|---|---|
-| 최종 점수 | 체형 적합도 60% + 취향 25% + 시즌·인기 15% |
-| 순위·다양성 | 같은 종류 연속 2개, 같은 스타일 10개 중 3개까지 |
-| 홈 화면 | 오늘의 추천 + 상의·하의·아우터·원피스 + 추천 코디 |
-| 무한 스크롤 | `GET /api/feed/scroll?page=0&size=10` |
-| 홈 화면 토글 | ON `mode=body`: 골격 맞춤 / OFF `mode=general`: 인기·자주 본 스타일 (체형 없이도 됨) |
-| 학습 | 클릭·찜·구매·반품으로 취향 반영, 진단과 어긋나면 재진단 안내 |
+Python 3.12 기준입니다. 저장소 맨 위에서 실행합니다.
 
-- 테스트: `cd recommend && python test_feed.py` / `python test_integration.py` / `python test_api.py`
-- 자세한 명세: `CLAUDE.md`, 쉬운 설명: `recommend/C파트_쉬운설명.md`, 화면 연결: `recommend/홈화면_연결가이드.md`
-- 체형 적합도·추천 이유·코디 보정은 B(`matching.py`)를 `recommend/matching_b.py`로 연결해 써요
+```bat
+pip install -r requirements.txt
+```
 
+시연 상품 270개를 쓰려면 상품 파일 경로를 한 번 적어 둡니다. 적지 않으면 사진 없는 기본 상품 30개가 나옵니다.
+
+```bat
+echo recommend/data/demo270/products.json> items_file.txt
+```
+
+```bat
+python app.py
+```
+
+`database_url.txt`나 `DATABASE_URL`이 있으면 상품 파일 대신 DB를 씁니다 (`recommend/DB_연결가이드.md`).
+
+### 2. 안드로이드 앱
+
+1. Android Studio에서 `android/` 폴더를 엽니다.
+2. 에뮬레이터는 그대로 실행하면 `http://10.0.2.2:5000`에 접속합니다.
+3. 실제 휴대폰은 `android/local.properties`에 `recommend.baseUrl=http://<PC IP>:5000`을 넣고 다시 빌드합니다.
+
+## 테스트
+
+```bat
+python -m pytest
+```
+
+```bat
+cd recommend && python test_feed.py && python test_integration.py && python test_api.py
+```
+
+## 데이터 출처
+
+시연 상품(`recommend/data/demo270/`)의 사진은 **한국전자통신연구원(ETRI)** 의 「자율성장 인공지능 기술검증(PoC)을 위한 패션 코디 데이터셋」을 이용했습니다.
+
+- DOI: [10.22648/ETRI.2022.D.83](https://doi.org/10.22648/ETRI.2022.D.83)
+- 데이터 안내: https://edr.etri.re.kr/data/b16e936b-1549-43a9-9490-c273b4bcf9a0
+- 저작권: 한국전자통신연구원(ETRI)
+- 라이선스: CC BY-NC-ND (저작자표시-비영리-변경금지) — 데이터 안내 페이지의 표시 (2026-12-10 확인)
+
+졸업 과제 시연용이며 비영리로만 사용합니다. 사진은 자르거나 편집하지 않은 원본입니다. 이 사진을 다시 쓸 때도 출처를 밝히고, 영리 목적으로 쓰거나 고쳐서 배포하지 않아야 합니다. 사진 속 상품을 판매한 쇼핑몰의 권리는 데이터 안내 페이지에 나와 있지 않습니다.
+
+상품명·브랜드·가격·설명·치수표·색상 선택지는 시연을 위해 만든 정보이며 실제 판매 상품이 아닙니다. 사진은 상품 정보와 비슷한 것을 골라 붙여 모양이나 색이 다를 수 있습니다.
+
+## 문서
+
+- `CLAUDE.md`: 전체 명세와 작업 기록
+- `README_B.md`: 옷 매칭(B) 설명
+- `recommend/안드로이드_연결가이드.md`: 앱과 서버 연결
+- `recommend/C파트_쉬운설명.md`: 추천 알고리즘 설명
