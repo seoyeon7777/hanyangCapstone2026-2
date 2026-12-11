@@ -1,12 +1,20 @@
-# Style for You — 골격 맞춤 의류 추천 (한양여대 캡스톤 2026-2)
+# Style for You — 골격 맞춤 의류 추천 (금박이주방 캡스톤)
 
 설문으로 골격 유형(스트레이트 / 웨이브 / 내추럴)을 진단하고, 그 체형에 맞는 옷을 골라 보여 주는 안드로이드 쇼핑 앱과 추천 서버입니다.
 
 ## 화면
 
-| 맞춤 추천 홈 | 골격 설문 | 진단 결과 | 내 체형 치수 | 상품 상세 |
-|:---:|:---:|:---:|:---:|:---:|
-| <img src="docs/images/home.png" width="200" alt="체형 맞춤 추천 홈"> | <img src="docs/images/survey.png" width="200" alt="골격 설문"> | <img src="docs/images/result.png" width="200" alt="설문 진단 결과"> | <img src="docs/images/measure.png" width="200" alt="저장한 체형과 치수 (시연용 값)"> | <img src="docs/images/detail.png" width="200" alt="상품 상세와 추천 사이즈"> |
+### 골격 진단과 맞춤 추천
+
+| 골격 설문 | 진단 결과 | 맞춤 추천 홈 | 상품 상세 |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/images/survey.png" width="200" alt="골격 설문"> | <img src="docs/images/result.png" width="200" alt="설문 진단 결과"> | <img src="docs/images/home.png" width="200" alt="체형 맞춤 추천 홈"> | <img src="docs/images/detail.png" width="200" alt="상품 상세와 추천 사이즈"> |
+
+### 사진 치수 측정
+
+| 사진 선택 | 측정 결과 | 저장한 체형 |
+|:---:|:---:|:---:|
+| <img src="docs/images/photo.png" width="200" alt="정면·옆면 사진 선택"> | <img src="docs/images/measure-result.png" width="200" alt="신체 측정 결과"> | <img src="docs/images/measure.png" width="200" alt="저장한 체형과 치수"> |
 
 키·몸무게·치수는 시연용으로 넣은 값입니다. 화면 속 상품 사진 출처: ETRI ([데이터 출처](#데이터-출처))
 
