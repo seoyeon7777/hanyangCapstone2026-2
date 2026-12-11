@@ -18,11 +18,11 @@
 처음에는 3D 가상 피팅으로 시작했습니다.
 
 - **1학기:** 옷 치수와 소재를 넣으면 S/M/L 아바타에 입혀 보여 주는 [가상 피팅](https://github.com/seoyeon7777/hanyangCapstone2026)
-- **여름방학:** 안드로이드에서 3D 아바타를 돌려 보며 부위별 치수를 조정하는 화면 (Filament, 별도 비공개 저장소)
+- **여름방학~2학기 초:** 안드로이드에서 3D 아바타를 돌려 보며 부위별 치수를 조정하는 화면 (Filament, 별도 비공개 저장소)
 
-<img src="docs/images/avatar-3d.png" width="240" alt="여름방학에 만든 3D 아바타의 허리둘레 조정 화면">
+<img src="docs/images/avatar-3d.png" width="240" alt="여름방학부터 2학기 초까지 만든 3D 아바타의 허리둘레 조정 화면">
 
-*여름방학에 만든 화면: 부위를 눌러 확대하고 치수를 조정합니다.*
+*여름방학부터 2학기 초까지 만든 화면: 부위를 눌러 확대하고 치수를 조정합니다.*
 
 만들어 보고 피드백을 받으니 렌더링이 너무 오래 걸리고, 아바타가 게임 캐릭터처럼 보이며, 세부 수치와 사용법 안내가 필요하다는 문제가 있었습니다.
 
@@ -97,7 +97,7 @@ KS K 0051:2025(성인 여성복의 치수)를 바탕으로 했고, S·M·L과 �
 
 ## 구성
 
-사진은 서버로 보내지 않고 기기 안에서만 분석합니다. 추천을 위해 서버에 보내는 것은 설문 답과 클릭·찜·구매 같은 반응 기록이고, 사진과 측정한 치수는 보내지 않습니다.
+사진은 기기 안에서만 분석합니다. 추천을 위해 서버에 보내는 것은 설문 답과 클릭·찜·구매 같은 반응 기록이고, 사진과 측정한 치수는 보내지 않습니다.
 
 ```mermaid
 flowchart LR
@@ -150,6 +150,10 @@ python app.py
 ## 테스트
 
 ```bat
+pip install pytest
+```
+
+```bat
 python -m pytest
 ```
 
@@ -172,7 +176,7 @@ cd recommend && python test_feed.py && python test_integration.py && python test
 
 ### 3D 아바타 모델
 
-위 화면의 3D 아바타와, 2026년 10월에 잠시 쓰고 지운 아바타 파일(`android/app/src/main/assets/models/avatar.glb`, 커밋 기록에 남아 있음)은 camilooh의 [Women/Female Body Base Rigged](https://sketchfab.com/3d-models/womenfemale-body-base-rigged-45caea510e4b4b65bf4ef9bbb4d2045c)([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/))를 바탕으로, 부위별 치수 조정용 형태(shape key)를 추가하는 등 수정한 것입니다.
+"가상 피팅에서 방향을 바꾼 이유"에 실은 3D 아바타 화면과, 2026년 10월에 잠시 쓰고 지운 아바타 파일(`android/app/src/main/assets/models/avatar.glb`, 커밋 기록에 남아 있음)은 camilooh의 [Women/Female Body Base Rigged](https://sketchfab.com/3d-models/womenfemale-body-base-rigged-45caea510e4b4b65bf4ef9bbb4d2045c)([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/))를 바탕으로, 부위별 치수 조정용 형태(shape key)를 추가하는 등 수정한 것입니다.
 
 ## 문서
 
