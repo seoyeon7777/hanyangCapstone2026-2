@@ -6,17 +6,26 @@
 
 ### 골격 진단과 맞춤 추천
 
-| 골격 설문 | 진단 결과 | 맞춤 추천 홈 | 상품 상세 |
-|:---:|:---:|:---:|:---:|
-| <img src="docs/images/survey.png" width="200" alt="골격 설문"> | <img src="docs/images/result.png" width="200" alt="설문 진단 결과"> | <img src="docs/images/home.png" width="200" alt="체형 맞춤 추천 홈"> | <img src="docs/images/detail.png" width="200" alt="상품 상세와 추천 사이즈"> |
-
-### 사진 치수 측정
-
-| 사진 선택 | 측정 결과 | 저장한 체형 |
+| 골격 설문 | 진단 결과 | 맞춤 추천 홈 |
 |:---:|:---:|:---:|
-| <img src="docs/images/photo.png" width="200" alt="정면·옆면 사진 선택"> | <img src="docs/images/measure-result.png" width="200" alt="신체 측정 결과"> | <img src="docs/images/measure.png" width="200" alt="저장한 체형과 치수"> |
+| <img src="docs/images/survey.png" width="200" alt="골격 설문"> | <img src="docs/images/result.png" width="200" alt="설문 진단 결과"> | <img src="docs/images/home.png" width="200" alt="체형 맞춤 추천 홈"> |
 
-키·몸무게·치수는 시연용으로 넣은 값입니다. 화면 속 상품 사진 출처: ETRI ([데이터 출처](#데이터-출처))
+### 사진 치수 측정과 사이즈 추천
+
+| ① 사진 선택 | ② 측정 결과 | ③ 체형 저장 | ④ 사이즈 추천 |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/images/photo.png" width="200" alt="정면·옆면 사진 선택"> | <img src="docs/images/measure-result.png" width="200" alt="신체 측정 결과"> | <img src="docs/images/measure.png" width="200" alt="저장한 체형과 치수"> | <img src="docs/images/detail.png" width="200" alt="상품 상세의 내 치수 기준 추천 사이즈"> |
+
+저장한 치수로 상품 상세에 **"내 치수 기준 추천 사이즈"** 를 보여 줍니다. 위 ④ 화면은 하의라서 허리둘레를 기준으로 S를 추천한 예입니다.
+
+| 옷 종류 | 기준 | S | M | L |
+|---|---|:---:|:---:|:---:|
+| 상의 | 가슴둘레 (cm) | 82.5~87.5 | 87.5~92.5 | 92.5~97.5 |
+| 하의 | 허리둘레 (cm) | 67.5~72.5 | 72.5~77.5 | 77.5~82.5 |
+
+KS K 0051:2025(성인 여성복의 치수)를 바탕으로 했고, S·M·L과 호칭의 대응은 관행에 따른 추정입니다. 화면의 상품 치수표는 시연용 가상 값이라 추천에 쓰지 않습니다.
+
+① 화면의 그림은 예시이며, ②의 치수는 이 그림으로 잰 값이 아닙니다. 키·몸무게·치수는 시연용으로 넣은 값입니다. 화면 속 상품 사진 출처: ETRI ([데이터 출처](#데이터-출처))
 
 ## 주요 기능
 
