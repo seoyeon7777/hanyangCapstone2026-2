@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('체형 진단')}"></head>
+<body data-page="survey" th:attr="data-min=${minAnswers}">
+<header th:replace="~{layout :: header('survey')}"></header>
+
+<main class="wrap narrow">
+    <section class="page-head">
+        <p class="eyebrow">골격 체형 진단</p>
+        <h1>내 몸에 가장 가까운 보기를 골라 주세요</h1>
+        <p class="lead">15문항이에요. <strong th:text="${minAnswers} + '번'">7번</strong>까지 답하면 결과를 볼 수 있고,
+            끝까지 답할수록 더 정확해요.</p>
+    </section>
+
+    <p class="alert" th:if="${error}" th:text="${error}">오류</p>
+
+    <form id="surveyForm" method="post" th:action="@{/survey}">
+        <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+        <p class="progress-text"><span id="answeredCount">0</span> / 15 답함</p>
+
+        <fieldset class="question" th:each="q, st : ${questions}">
+            <legend>
+                <span class="qnum" th:text="${st.count}">1</span>
+                <span th:text="${q.text}">질문</span>
+            </legend>
+            <div class="choices">
+                <label class="choice" th:each="c, cs : ${q.choices}">
+                    <input type="radio" th:name="${q.key}" th:value="${cs.count}"
+                           th:checked="${answers != null and answers[q.key] == '' + cs.count}">
+                    <span class="choice-key" th:text="${cs.count == 1 ? 'A' : (cs.count == 2 ? 'B' : 'C')}">A</span>
+                    <span class="choice-text" th:text="${c}">보기</span>
+                </label>
+            </div>
+        </fieldset>
+
+        <div class="submit-bar">
+            <p id="submitHint" class="muted">1번부터 차례로 답해 주세요.</p>
+            <button id="submitBtn" type="submit" class="btn primary" disabled>결과 보기</button>
+        </div>
+    </form>
+</main>
+
+<footer th:replace="~{layout :: footer}"></footer>
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

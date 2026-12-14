@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('진단 결과')}"></head>
+<body data-page="result">
+<header th:replace="~{layout :: header('survey')}"></header>
+
+<main class="wrap narrow">
+    <section class="result-card">
+        <p class="eyebrow">진단 결과</p>
+        <h1><span class="type-name" th:text="${typeName}">스트레이트</span> 체형이에요</h1>
+        <p class="lead" th:if="${body.kind == 'mixed'}">
+            1·2위 차이가 크지 않은 <strong>혼합형</strong>이에요. 두 체형에 어울리는 옷을 비율만큼 섞어서 추천해요.
+        </p>
+        <p class="lead" th:if="${body.kind == 'single'}">
+            한 체형의 특징이 뚜렷해요. 이 체형에 어울리는 옷부터 추천해요.
+        </p>
+
+        <div class="bars">
+            <div class="bar-row" th:each="b : ${bars}" th:classappend="${b.type == body.primary} ? 'top'">
+                <span class="bar-name" th:text="${b.name}">스트레이트</span>
+                <span class="bar-track"><span class="bar-fill" th:style="'width:' + ${b.pct} + '%'"></span></span>
+                <span class="bar-pct" th:text="${b.pct} + '%'">60%</span>
+            </div>
+        </div>
+        <p class="muted small" th:if="${answered != null}" th:text="${answered} + '문항 답변으로 진단했어요.'">15문항</p>
+
+        <div class="actions">
+            <a class="btn primary" th:href="@{/}">맞춤 추천 보러 가기</a>
+            <a class="btn ghost" th:href="@{/survey}">다시 검사하기</a>
+        </div>
+    </section>
+
+    <section class="type-guide">
+        <h2>체형별 특징</h2>
+        <div class="guide-grid">
+            <div class="guide" th:classappend="${body.primary == 'S'} ? 'on'">
+                <h3>스트레이트</h3>
+                <p>상체에 입체감과 탄력이 있어요. 몸에 맞는 정사이즈, 곧게 떨어지는 I·H 라인이 잘 어울려요.</p>
+            </div>
+            <div class="guide" th:classappend="${body.primary == 'W'} ? 'on'">
+                <h3>웨이브</h3>
+                <p>곡선이 부드럽고 하체에 볼륨이 있어요. 짧은 상의와 하이웨이스트로 허리선을 올리면 좋아요.</p>
+            </div>
+            <div class="guide" th:classappend="${body.primary == 'N'} ? 'on'">
+                <h3>내추럴</h3>
+                <p>뼈대와 관절이 또렷하고 프레임이 커요. 여유 있는 오버핏과 와이드 실루엣이 잘 어울려요.</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{layout :: footer}"></footer>
+</body>
+</html>

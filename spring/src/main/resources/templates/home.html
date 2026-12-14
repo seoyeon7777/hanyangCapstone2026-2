@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('홈')}"></head>
+<body data-page="home" th:attr="data-user=${userId},data-has-body=${body != null},data-season=${season},data-liked=${likedJson}">
+<header th:replace="~{layout :: header('home')}"></header>
+
+<main class="wrap">
+    <section class="hero">
+        <div class="hero-text">
+            <p class="eyebrow" th:text="${seasonName} + ' 시즌 추천'">겨울 시즌 추천</p>
+            <h1 id="feedTitle" th:text="${typeName != null} ? ${typeName} + ' 체형 맞춤 추천' : '취향 저격 추천'">체형 맞춤 추천</h1>
+            <p class="lead" th:if="${body != null}">골격(스트레이트·웨이브·내추럴)에 어울리는 옷을 점수로 골라 보여 줘요.
+                누르고 찜할수록 취향도 같이 배워요.</p>
+            <p class="lead" th:if="${body == null}">설문 15문항으로 내 골격을 알아보면, 체형에 어울리는 옷부터 보여 줘요.</p>
+        </div>
+        <div class="hero-side">
+            <label class="switch" th:classappend="${body == null} ? 'disabled'">
+                <input type="checkbox" id="modeToggle" th:checked="${body != null}" th:disabled="${body == null}">
+                <span class="track"><span class="thumb"></span></span>
+                <span class="switch-label">골격 맞춤</span>
+            </label>
+            <a th:if="${body == null}" class="btn primary" th:href="@{/survey}">체형 진단하기</a>
+            <a th:if="${body != null}" class="btn ghost" th:href="@{/result}">내 진단 결과</a>
+        </div>
+    </section>
+
+    <section class="block">
+        <div class="block-head">
+            <h2>추천 코디</h2>
+            <p class="muted" id="outfitNote">상의와 하의를 같이 입었을 때 골격 밸런스까지 본 조합이에요.</p>
+        </div>
+        <div id="outfits" class="outfits">
+            <div class="skeleton outfit-sk"></div><div class="skeleton outfit-sk"></div><div class="skeleton outfit-sk"></div>
+        </div>
+    </section>
+
+    <section class="block">
+        <div class="block-head">
+            <h2>추천 상품</h2>
+            <p class="muted">추천 순서대로 계속 이어져요. 같은 종류가 3번 연속 나오지 않게 섞었어요.</p>
+        </div>
+        <div id="grid" class="grid"></div>
+        <div id="sentinel" class="sentinel">
+            <span id="loadMsg" class="muted">불러오는 중이에요…</span>
+            <button id="retryBtn" class="btn ghost" type="button" hidden>다시 시도</button>
+        </div>
+    </section>
+</main>
+
+<div th:replace="~{layout :: toast}"></div>
+<footer th:replace="~{layout :: footer}"></footer>
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>
