@@ -42,9 +42,9 @@ class PythonParityTest {
     static void load() throws Exception {
         ObjectMapper om = new ObjectMapper();
         expected = om.readTree(PythonParityTest.class.getResourceAsStream("/expected.json"));
-        items = DataSeeder.readProducts(om.readTree(Files.readString(Path.of("../recommend/data/demo270/products.json"))));
+        items = DataSeeder.readProducts(om.readTree(Files.readString(new com.capstone.fit.config.AppProperties(null, null).itemsFilePath())));
         items.forEach(p -> byId.put(p.getProductId(), p));
-        feed = new FeedService(new MatchingService(MatchRules.load(Path.of("../data"))));
+        feed = new FeedService(new MatchingService(MatchRules.load(new com.capstone.fit.config.AppProperties(null, null).dataDirPath())));
     }
 
     static Map<String, Object> answers(JsonNode n) {

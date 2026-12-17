@@ -13,6 +13,7 @@ mvn spring-boot:run        # 또는: mvn package && java -jar target/fit-web-0.1
 - 브라우저에서 http://localhost:8080
 - Java 21, Maven 3.9 이상 필요
 - 상품 270개와 B 규칙은 저장소의 원본 파일을 그대로 읽어요 (`../recommend/data/demo270/products.json`, `../data/*.json`). 경로는 `application.properties`의 `app.items-file`, `app.data-dir`
+- `spring` 폴더만 따로 압축해 제출해도 실행되도록 같은 파일의 복사본을 `demo-data/`에 넣어 두었어요 (저장소 원본이 없을 때만 씀). 원본을 고치면 복사본도 다시 복사해 주세요
 
 ## 화면
 

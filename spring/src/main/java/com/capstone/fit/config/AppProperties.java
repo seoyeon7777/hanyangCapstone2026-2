@@ -23,12 +23,25 @@ public record AppProperties(String dataDir, String itemsFile) {
         }
     }
 
+    /** spring 폴더만 따로 압축해 냈을 때 쓰는 복사본 위치 (저장소 원본이 없을 때만 쓴다) */
+    static final String BUNDLED_DATA_DIR = "demo-data/rules";
+    static final String BUNDLED_ITEMS_FILE = "demo-data/demo270/products.json";
+
     public Path dataDirPath() {
-        return resolve(dataDir);
+        return orBundled(resolve(dataDir), BUNDLED_DATA_DIR);
     }
 
     public Path itemsFilePath() {
-        return resolve(itemsFile);
+        return orBundled(resolve(itemsFile), BUNDLED_ITEMS_FILE);
+    }
+
+    /** 설정한 경로가 없으면 spring 폴더 안의 복사본을 쓴다. */
+    static Path orBundled(Path configured, String bundled) {
+        if (Files.exists(configured)) {
+            return configured;
+        }
+        Path copy = Path.of(bundled).toAbsolutePath().normalize();
+        return Files.exists(copy) ? copy : configured;
     }
 
     /** spring 폴더에서 실행하면 "../" 경로가 맞고, 저장소 맨 위에서 실행하면 "../"를 뺀 경로가 맞다. 있는 쪽을 쓴다. */
